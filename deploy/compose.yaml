@@ -1,0 +1,125 @@
+name: ${COMPOSE_PROJECT_NAME:-innovault-test}
+
+x-logging: &logging
+  driver: local
+  options:
+    max-size: "10m"
+    max-file: "3"
+
+services:
+  db:
+    image: ${POSTGRES_IMAGE:-harbortedas.innova.com.tr/vault/innovault-postgres:17-bookworm}
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: postgres
+      POSTGRES_PASSWORD_FILE: /run/secrets/db-admin-password
+      POSTGRES_INITDB_ARGS: --auth-host=scram-sha-256
+    volumes:
+      - ${POSTGRES_DATA_DIR:-/var/lib/innovault/postgres}:/var/lib/postgresql/data:Z
+      - ${SECRETS_DIR:-/etc/innovault/secrets}/db-admin-password:/run/secrets/db-admin-password:ro,z
+      - ${SECRETS_DIR:-/etc/innovault/secrets}/db-app-password:/run/secrets/db-app-password:ro,z
+      - ./postgres-init.sh:/docker-entrypoint-initdb.d/10-innovault.sh:ro,Z
+    networks: [database]
+    healthcheck:
+      test: [CMD-SHELL, "pg_isready -h 127.0.0.1 -U postgres -d postgres"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+      start_period: 20s
+    logging: *logging
+
+  migrate:
+    image: ${APP_IMAGE:-harbortedas.innova.com.tr/vault/innovault-app:latest}
+    command: [node, node_modules/prisma/build/index.js, migrate, deploy]
+    restart: "no"
+    init: true
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    tmpfs: ["/tmp:rw,nosuid,nodev,size=64m,mode=1777"]
+    environment:
+      DATABASE_URL_FILE: /run/secrets/database-url
+    volumes:
+      - ${SECRETS_DIR:-/etc/innovault/secrets}/database-url:/run/secrets/database-url:ro,z
+    networks: [database]
+    depends_on:
+      db:
+        condition: service_healthy
+    logging: *logging
+
+  app:
+    image: ${APP_IMAGE:-harbortedas.innova.com.tr/vault/innovault-app:latest}
+    restart: unless-stopped
+    init: true
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    tmpfs: ["/tmp:rw,nosuid,nodev,size=64m,mode=1777"]
+    environment:
+      NODE_ENV: production
+      API_HOST: 0.0.0.0
+      API_PORT: "4100"
+      APP_BASE_PATH: ${APP_BASE_PATH:-/innovault}
+      PUBLIC_ORIGIN: ${PUBLIC_ORIGIN:?PUBLIC_ORIGIN gerekli}
+      DATABASE_URL_FILE: /run/secrets/database-url
+      KASA_KEY_FILE: /run/secrets/master-key
+      RECOVERY_USERNAME: ${RECOVERY_USERNAME:-break-glass}
+      RECOVERY_PASSWORD_FILE: /run/secrets/recovery-password
+      LDAP_ALLOWED_ENDPOINTS: ${LDAP_ALLOWED_ENDPOINTS:?LDAP_ALLOWED_ENDPOINTS gerekli}
+      TRUST_PROXY: ${TRUST_PROXY:-}
+      SECURITY_LOG_DIR: /var/log/innovault
+    volumes:
+      - ${SECRETS_DIR:-/etc/innovault/secrets}/database-url:/run/secrets/database-url:ro,z
+      - ${SECRETS_DIR:-/etc/innovault/secrets}/master-key:/run/secrets/master-key:ro,z
+      - ${SECRETS_DIR:-/etc/innovault/secrets}/recovery-password:/run/secrets/recovery-password:ro,z
+      - ${SECURITY_LOG_DIR:-/var/log/innovault}:/var/log/innovault:Z
+    networks: [application, database]
+    depends_on:
+      db:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test: [CMD, node, -e, "fetch('http://127.0.0.1:4100'+process.env.APP_BASE_PATH+'/api/v1/health/ready').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    logging: *logging
+
+  web:
+    image: ${WEB_IMAGE:-harbortedas.innova.com.tr/vault/innovault-web:latest}
+    restart: unless-stopped
+    init: true
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    tmpfs:
+      - /tmp:rw,nosuid,nodev,size=64m,mode=1777
+      - /app/.next/cache:rw,nosuid,nodev,size=128m,uid=10001,gid=10001
+    environment:
+      APP_BASE_PATH: ${APP_BASE_PATH:-/innovault}
+    ports:
+      - ${WEB_BIND_IP:-127.0.0.1}:${WEB_PORT:-8085}:3000
+    networks:
+      application:
+        ipv4_address: ${WEB_CONTAINER_IP:-172.30.250.10}
+    depends_on:
+      app:
+        condition: service_healthy
+    healthcheck:
+      test: [CMD, node, -e, "fetch('http://127.0.0.1:3000'+process.env.APP_BASE_PATH+'/healthz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+    logging: *logging
+
+networks:
+  application:
+    ipam:
+      config:
+        - subnet: ${APP_NETWORK_SUBNET:-172.30.250.0/24}
+  database:
+    internal: true

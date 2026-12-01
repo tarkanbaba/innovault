@@ -1,0 +1,143 @@
+generator client {
+  provider            = "prisma-client"
+  output              = "../src/generated"
+  importFileExtension = "js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Source {
+  LOCAL
+  LDAP
+}
+
+enum Role {
+  ADMIN
+  MEMBER
+}
+
+enum Level {
+  READ
+  WRITE
+  MANAGE
+}
+
+model User {
+  id                 String    @id @default(uuid())
+  username           String    @unique
+  firstName          String
+  lastName           String
+  displayName        String
+  department         String?
+  source             Source    @default(LOCAL)
+  directoryId        String?   @unique
+  role               Role      @default(MEMBER)
+  active             Boolean   @default(true)
+  recovery           Boolean?  @unique
+  passwordHash       String?
+  mustChangePassword Boolean   @default(false)
+  version            Int       @default(1)
+  sessions           Session[]
+  grants             Grant[]
+  entries            Entry[]
+  personalEntries    PersonalEntry[]
+  favorites          Favorite[]
+}
+
+model Session {
+  digest              String   @id
+  userId              String
+  user                User     @relation(fields: [userId], references: [id])
+  lastSeen            DateTime
+  expiresAt           DateTime
+  directoryVerifiedAt DateTime?
+  directoryVersion    Int?
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+model DirectoryConfig {
+  id             Int     @id @default(1)
+  enabled        Boolean @default(false)
+  settings       Json
+  bindCiphertext String?
+  version        Int     @default(1)
+}
+
+model Vault {
+  id          String  @id
+  name        String
+  description String
+  icon        String
+  grants      Grant[]
+  entries     Entry[]
+}
+
+model Grant {
+  vaultId String
+  vault   Vault  @relation(fields: [vaultId], references: [id])
+  userId  String
+  user    User   @relation(fields: [userId], references: [id])
+  level   Level
+
+  @@id([vaultId, userId])
+  @@index([userId])
+}
+
+model Entry {
+  id          String   @id @default(uuid())
+  vaultId     String
+  vault       Vault    @relation(fields: [vaultId], references: [id])
+  title       String
+  kind        String
+  environment String
+  username    String?
+  tags        String[]
+  ciphertext  String
+  fields      String[]
+  version     Int      @default(1)
+  archived    Boolean  @default(false)
+  updatedAt   DateTime @updatedAt
+  updatedById String
+  updatedBy   User     @relation(fields: [updatedById], references: [id])
+  favorites   Favorite[]
+
+  @@index([vaultId, archived])
+}
+
+model PersonalEntry {
+  id         String   @id @default(uuid())
+  ownerId    String
+  owner      User     @relation(fields: [ownerId], references: [id], onDelete: Restrict)
+  title      String
+  kind       String
+  username   String?
+  tags       String[]
+  ciphertext String
+  fields     String[]
+  version    Int      @default(1)
+  archived   Boolean  @default(false)
+  updatedAt  DateTime @updatedAt
+  favorites  Favorite[]
+
+  @@index([ownerId, archived, updatedAt])
+}
+
+model Favorite {
+  id              String         @id @default(uuid())
+  userId          String
+  user            User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  entryId         String?
+  entry           Entry?         @relation(fields: [entryId], references: [id], onDelete: Cascade)
+  personalEntryId String?
+  personalEntry   PersonalEntry? @relation(fields: [personalEntryId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, entryId])
+  @@unique([userId, personalEntryId])
+  @@index([entryId])
+  @@index([personalEntryId])
+}
+

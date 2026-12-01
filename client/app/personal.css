@@ -1,0 +1,25 @@
+.personal-transfer { padding: 0; border: 0; background: transparent; }
+.personal-transfer .admin-fields { display: grid; gap: 18px; }
+.personal-transfer select { width: 100%; min-height: 43px; padding: 10px 12px; background: var(--surface-soft); border: 1px solid var(--line); border-radius: 9px; color: var(--ink); }
+.personal-transfer p { font-size: .85rem; line-height: 1.7; }
+.personal-export-selection { max-height: 210px; overflow-y: auto; padding: 12px; border: 1px solid var(--line); border-radius: 10px; display: grid; gap: 12px; }
+.personal-export-selection .check-label { margin: 0; align-items: flex-start; }
+.personal-export-selection span { overflow-wrap: anywhere; }
+.personal-plaintext-notice { padding: 15px; border-radius: 10px; border: 1px solid color-mix(in srgb, var(--danger) 40%, var(--line)); background: color-mix(in srgb, var(--danger) 7%, var(--surface)); }
+.personal-plaintext-notice p { color: var(--danger); margin-bottom: 14px; }
+.personal-import-preview { padding: 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface-soft); }
+.personal-import-preview ul { padding-left: 20px; font-size: .84rem; line-height: 1.8; overflow-wrap: anywhere; }
+.personal-import-preview p, .personal-import-preview .check-label { margin-top: 16px; }
+.personal-unlock { display: grid; gap: 12px; }
+.personal-password { display: grid; gap: 8px; }
+.personal-password-controls { display: flex; align-items: center; gap: 7px; }
+.personal-password-controls input { flex: 1; min-width: 0; }
+.personal-password-controls .button { flex-shrink: 0; }
+.personal-password-controls .icon-button { flex-shrink: 0; }
+.editor .admin-fields { display: grid; gap: 20px; padding: 0; }
+@media (max-width: 670px) {
+  .personal-password-controls { flex-wrap: wrap; }
+  .personal-password-controls input { flex-basis: calc(100% - 45px); }
+  .personal-password-controls .button { width: 100%; justify-content: center; }
+  .record-heading-actions { flex-wrap: wrap; }
+}

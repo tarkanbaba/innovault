@@ -1,0 +1,80 @@
+/* InnoVault identity. The account screen has a fixed dark palette; the saved
+   workspace theme is left untouched. */
+.brand-mark { width: 44px; height: 44px; border: 0; background: transparent; border-radius: 0; }
+.brand-name { font-size: 1.18rem; font-weight: 600; letter-spacing: -.045em; line-height: 1.15; }
+.brand-name > span { color: var(--accent); font-weight: 750; }
+body:has(.account-page) { color-scheme: dark; background: #10141c; }
+.account-page {
+  color-scheme: dark;
+  --ink: #edf2fb; --muted: #a1aec2; --line: #303b4e;
+  --canvas: #10141c; --surface: #191f2a; --surface-soft: #202836;
+  --accent: #aecbfa; --accent-soft: #26364e; --hover: #29374b;
+  min-height: 100dvh; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 48px 28px 28px; color: var(--ink);
+  background: radial-gradient(ellipse at 17% 8%, #21324d70, transparent 55%), #10141c;
+}
+.account-shell { width: min(100%, 1040px); display: grid; grid-template-columns: 1fr 1fr; border: 1px solid #303b4e; border-radius: 24px; overflow: hidden; background: #191f2a; box-shadow: 0 24px 80px #00000030; }
+.account-intro { display: flex; flex-direction: column; padding: 44px 46px 32px; background: linear-gradient(145deg, #1e2b40 0%, #152030 65%, #172132 100%); border-right: 1px solid #303b4e; }
+.account-intro .brand { gap: 12px; }
+.account-intro .brand-name { font-size: 1.5rem; }
+.account-intro-copy { margin-top: 52px; }
+.account-eyebrow { display: block; color: #9db3d3; font-size: .65rem; letter-spacing: .17em; font-weight: 650; line-height: 1.7; }
+.account-intro-copy h2 { margin-top: 0; font-size: clamp(1.9rem, 3vw, 2.35rem); font-weight: 600; letter-spacing: -.045em; line-height: 1.25; }
+.account-intro-copy h2 span { color: #adc8ed; }
+.account-intro-copy p { margin-top: 19px; max-width: 345px; color: #a7b6cc; font-size: .87rem; line-height: 1.85; }
+.account-vault { width: 100%; max-width: 420px; height: auto; align-self: center; margin: 22px 0 10px; }
+.account-resource-types { margin-top: auto; padding-top: 18px; display: flex; flex-wrap: wrap; gap: 17px; border-top: 1px solid #314059; color: #a9b9cf; }
+.account-resource-types span { display: flex; align-items: center; gap: 6px; font-size: .68rem; }
+.account-resource-types svg { color: #829fc6; }
+.account-panel { display: flex; align-items: center; padding: 54px 48px; min-width: 0; }
+.account-form-content { width: 100%; }
+.account-panel h1 { margin: 12px 0 0; color: #f2f5fc; font-size: 1.9rem; line-height: 1.25; letter-spacing: -.045em; font-weight: 650; }
+.account-description { margin-top: 14px; color: var(--muted); font-size: .86rem; line-height: 1.8; }
+.account-auth-method { display: inline-flex; align-items: center; gap: 7px; padding: 7px 10px; margin-top: 20px; color: #afc5e6; border: 1px solid #34435a; border-radius: 7px; font-size: .7rem; background: #202c3e; }
+.account-page .auth-form { display: flex; flex-direction: column; gap: 0; margin: 30px 0 0; }
+.account-page .auth-form label { display: grid; gap: 8px; color: #dae3f2; font-size: .78rem; font-weight: 550; margin-bottom: 9px; }
+.account-page .auth-form > label:not(:first-child) { margin-top: 22px; }
+.account-page .auth-form input { width: 100%; min-height: 48px; padding: 12px 14px; border: 1px solid #354156; background: #202836; border-radius: 9px; color: #edf2fb; font-size: .86rem; box-shadow: none; }
+.account-page .auth-form input::placeholder { color: #8392a9; opacity: 1; font-size: .8rem; }
+.account-page .auth-form input:hover:not(:disabled) { border-color: #516481; }
+.account-page .auth-form input:focus-visible { border-color: #9dbff2; outline: 3px solid #a9c6f61c; outline-offset: 1px; }
+.account-password-field { position: relative; }
+.account-page .account-password-field input { padding-right: 48px; }
+.account-password-field > .icon-button { position: absolute; right: 7px; top: 7px; width: 34px; height: 34px; color: #a6b7cd; border-radius: 6px; }
+.account-password-field > .icon-button:hover:not(:disabled) { background: #30415a; color: #d7e6fc; }
+.account-page .account-submit { display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 48px; width: 100%; margin-top: 28px; border: 1px solid #b9d4ff; border-radius: 9px; background: #aecbfa; color: #17283f; font-size: .85rem; font-weight: 700; box-shadow: 0 3px 12px #00000012; }
+.account-page .account-submit:hover:not(:disabled) { background: #c3daff; border-color: #c3daff; }
+.account-submit[aria-busy="true"] svg, .auth-form[aria-busy="true"] .account-submit svg { animation: busy-spin .8s linear infinite; }
+.account-page .button:disabled { opacity: .55; cursor: wait; }
+.account-access-note { margin-top: 25px; padding-top: 22px; display: flex; align-items: flex-start; gap: 8px; border-top: 1px solid #2d3748; color: #8999b0; font-size: .69rem; line-height: 1.7; }
+.account-access-note svg { margin-top: 2px; }
+.account-page .preview-credentials { margin-top: 22px; border-color: #303b4e; color: #9eacc1; font-size: .72rem; }
+.account-page .preview-credentials summary { cursor: pointer; }
+.account-page .preview-credentials dl { line-height: 1.7; overflow-wrap: anywhere; }
+.account-page .preview-credentials dd { margin: 4px 0 10px; }
+.account-footer { width: min(100%, 1040px); margin-top: 22px; padding-inline: 4px; display: flex; justify-content: space-between; gap: 16px; color: #75859e; font-size: .67rem; }
+.account-footer > :first-child { font-weight: 650; letter-spacing: .025em; }
+.account-page .auth-form + .button { margin-top: 22px; width: 100%; }
+@media (max-width: 900px) {
+  .account-page { padding: 32px 22px 24px; }
+  .account-intro { padding: 36px 30px 26px; }
+  .account-panel { padding: 42px 32px; }
+  .account-intro-copy h2 { font-size: 1.9rem; }
+  .account-resource-types { gap: 12px; }
+}
+@media (max-width: 700px) {
+  .account-page { padding: 28px 18px 22px; justify-content: flex-start; }
+  .account-shell { max-width: 460px; grid-template-columns: 1fr; border-radius: 20px; }
+  .account-intro { padding: 25px 28px; border-right: 0; border-bottom: 1px solid #303b4e; }
+  .account-intro .brand-name { font-size: 1.4rem; }
+  .account-intro-copy, .account-vault, .account-resource-types { display: none; }
+  .account-panel { padding: 34px 28px; }
+  .account-panel h1 { font-size: 1.7rem; }
+  .account-footer { max-width: 460px; padding-inline: 6px; margin-top: 18px; }
+}
+@media (max-width: 360px) {
+  .account-page { padding-inline: 12px; }
+  .account-intro { padding: 22px; }
+  .account-panel { padding: 30px 22px; }
+}
+@media (prefers-reduced-motion: reduce) { .auth-form[aria-busy="true"] .account-submit svg { animation: none; } }

@@ -1,0 +1,116 @@
+/* Quiet, consistent controls for daily vault work. */
+.record-card-wrap { position: relative; isolation: isolate; }
+.record-card-wrap > .favorite-button { position: absolute; right: 15px; bottom: 15px; z-index: 1; background: var(--surface); border: 1px solid var(--line); border-radius: 9px; }
+.favorite-button.is-favorite { color: var(--accent); }
+.favorite-button.is-favorite svg { fill: color-mix(in srgb, var(--accent) 22%, transparent); }
+.record-card { min-height: 230px; border-radius: 15px; }
+.record-card-summary { display: grid; gap: 6px; min-width: 0; }
+.record-card-summary > strong { font-size: 1rem; font-weight: 650; line-height: 1.5; letter-spacing: -.02em; overflow-wrap: anywhere; }
+.record-card-kind { line-height: 1.6; }
+.record-card-open { padding-right: 42px; min-height: 36px; }
+.record-card-tags { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 4px; }
+.record-card-tags > span { max-width: 100%; background: var(--surface-soft); border: 1px solid var(--line); border-radius: 6px; padding: 1px 7px; font-size: .7rem; overflow-wrap: anywhere; }
+.record-vault-name { font-size: .75rem; color: var(--accent); }
+.record-filter-bar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.view-switch { display: inline-flex; gap: 3px; margin-left: auto; padding: 3px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+.view-switch .icon-button { border-radius: 6px; width: 32px; height: 30px; }
+.view-switch [aria-pressed="true"] { color: var(--accent); background: var(--accent-soft); }
+.record-list-view { grid-template-columns: minmax(0, 1fr); gap: 9px; }
+.record-list-view .record-card { flex-direction: row; align-items: center; min-height: 100px; padding: 16px 66px 16px 18px; gap: 20px; }
+.record-list-view .record-card-top { margin: 0; gap: 16px; }
+.record-list-view .record-card-summary { flex: 1; }
+.record-list-view .record-card-open { margin: 0; padding: 0; border: 0; font-size: 0; }
+.record-list-view .favorite-button { top: 50%; bottom: auto; transform: translateY(-50%); }
+.record-dialog .detail-heading-actions > .favorite-button { position: static; }
+.embedded-browser { margin: 28px 0 36px; }
+.embedded-browser h1, .home-section-heading { font-size: 1.15rem; letter-spacing: -.025em; }
+.embedded-browser .list-intro { padding: 0; }
+.embedded-browser .list-intro p { font-size: .82rem; margin-top: 4px; }
+.embedded-browser .record-grid { margin-top: 14px; }
+.embedded-browser .list-caption { display: none; }
+.home-section-heading { margin: 24px 0 16px; }
+.secret-row { align-items: flex-start; gap: 18px; padding-block: 14px; }
+.secret-actions { padding-top: 4px; }
+.record-dialog .secret-value { max-height: none; overflow-y: visible; }
+.record-dialog .secret-value.value-collapsed { max-height: 115px; overflow: hidden; mask-image: linear-gradient(#000 55%, transparent); }
+.value-expand { display: inline-flex; gap: 6px; align-items: center; border: 0; background: transparent; color: var(--accent); padding: 6px 0 0; font-size: .76rem; }
+.copy-confirmed { color: var(--accent); background: var(--accent-soft); }
+.detail-card + .detail-card { margin-top: 14px; }
+.search-field:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 13%, transparent); }
+.search-field input:focus-visible { outline: none; box-shadow: none; }
+.removal-dialog { width: min(600px, calc(100% - 28px)); padding: 24px; }
+.removal-dialog .form-card { padding: 18px 0 0; gap: 16px; }
+.removal-dialog .form-card p { margin: 0; }
+.removal-dialog .detail-tags, .removal-dialog .removal-impact { margin: 0; }
+.excel-export-dialog { width: min(620px, calc(100% - 28px)); padding: 24px; }
+.excel-export-form { padding: 20px 0 0; gap: 18px; }
+.excel-export-form p { margin: 0; font-size: .8rem; line-height: 1.65; }
+.excel-export-form select { width: 100%; min-height: 43px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 9px; background: var(--surface-soft); font-size: .87rem; }
+.excel-export-form .search-field { display: flex; align-items: center; height: 43px; padding: 0 12px; }
+.excel-export-form .search-field input { border: 0; background: transparent; min-height: 0; padding: 8px 0; outline: none; box-shadow: none; }
+.excel-export-form .form-actions { position: sticky; bottom: -24px; z-index: 1; padding-top: 12px; padding-bottom: 3px; background: var(--surface); border-top: 1px solid var(--line); }
+.excel-export-summary { display: flex; align-items: center; gap: 12px; border-bottom: 1px solid var(--line); padding-bottom: 18px; }
+.excel-export-summary > div { flex: 1; min-width: 0; }
+.excel-export-summary strong { display: block; overflow-wrap: anywhere; font-size: .92rem; }
+.excel-export-summary div > span { display: block; color: var(--muted); font-size: .75rem; margin-top: 4px; }
+.excel-export-picker { border: 1px solid var(--line); border-radius: 10px; padding: 12px; display: grid; gap: 6px; }
+.excel-selection-actions { display: flex; justify-content: space-between; gap: 8px; }
+.excel-selection-actions .button { font-size: .75rem; padding: 7px; }
+.excel-export-choices { max-height: 220px; overflow-y: auto; }
+.excel-export-choices .check-label { padding: 10px 4px; border-top: 1px solid var(--line); gap: 10px; }
+.excel-export-choices strong, .excel-export-choices small { display: block; overflow-wrap: anywhere; }
+.excel-export-choices strong { font-size: .81rem; font-weight: 550; }
+.excel-export-choices small { font-size: .72rem; color: var(--muted); margin-top: 2px; font-weight: 400; }
+.excel-secrets-option { display: grid; gap: 10px; border: 1px solid var(--line); border-radius: 10px; padding: 14px; background: var(--surface-soft); }
+.excel-secrets-option.include-secrets { border-color: color-mix(in srgb, var(--danger) 50%, var(--line)); }
+.excel-secrets-option.include-secrets p { color: var(--danger); }
+.detail-heading-actions { flex-wrap: nowrap; justify-content: flex-end; }
+.record-actions-menu { position: relative; flex: none; }
+.record-actions-menu > .icon-button { width: 36px; height: 36px; border: 1px solid var(--line); border-radius: 9px; }
+.record-actions-menu > .icon-button[aria-expanded="true"] { color: var(--accent); background: var(--accent-soft); border-color: color-mix(in srgb, var(--accent) 35%, var(--line)); }
+.record-actions-panel { position: absolute; right: 0; top: calc(100% + 7px); min-width: 184px; padding: 5px; border: 1px solid var(--line); border-radius: 11px; background: var(--surface); box-shadow: 0 10px 30px #0003; z-index: 3; }
+.record-actions-panel button { display: flex; align-items: center; gap: 10px; width: 100%; padding: 11px 12px; border: 0; border-radius: 7px; background: transparent; color: var(--ink); text-align: left; white-space: nowrap; font-size: .82rem; }
+.record-actions-panel button:hover, .record-actions-panel button:focus-visible { background: var(--hover); color: var(--accent); outline-offset: -2px; }
+.form-section-heading { font-size: .88rem; font-weight: 700; margin: 4px 0 0; }
+.form-section-heading:not(:first-child) { border-top: 1px solid var(--line); padding-top: 20px; }
+.field-tools { display: flex; flex-wrap: wrap; gap: 6px; }
+.field-tools .button { font-size: .74rem; min-height: 30px; padding: 4px 7px; }
+.field-error { color: var(--danger); font-size: .78rem; font-weight: 400; line-height: 1.6; }
+.form-card [aria-invalid="true"] { border-color: var(--danger) !important; }
+.optional-fields { border: 1px solid var(--line); background: var(--surface-soft); border-radius: 11px; }
+.optional-fields summary { cursor: pointer; padding: 13px 15px; font-size: .84rem; font-weight: 650; }
+.optional-fields summary span { display: block; color: var(--muted); font-size: .74rem; font-weight: 400; margin: 4px 0 0 17px; }
+.optional-fields > div { display: grid; gap: 18px; padding: 4px 15px 16px; }
+.tag-suggestions { display: flex; gap: 6px; flex-wrap: wrap; }
+.tag-suggestions button { display: inline-flex; align-items: center; gap: 3px; border: 1px solid var(--line); border-radius: 20px; background: var(--surface-soft); color: var(--muted); font-size: .75rem; padding: 4px 9px; }
+.tag-suggestions button:hover { color: var(--accent); border-color: var(--accent); }
+.editor-footer { position: sticky; bottom: -27px; padding: 14px 0 2px; background: var(--surface); border-top: 1px solid var(--line); z-index: 1; }
+.removal-impact { padding-left: 20px; display: grid; gap: 9px; font-size: .85rem; color: var(--muted); line-height: 1.7; }
+.danger-outline { color: var(--danger); border: 1px solid color-mix(in srgb, var(--danger) 40%, var(--line)); background: transparent; }
+.danger-outline:hover { background: color-mix(in srgb, var(--danger) 9%, var(--surface)); }
+.record-skeleton { padding: 16px 0; min-width: 230px; }
+.skeleton-heading { display: flex; gap: 14px; align-items: center; margin-bottom: 24px; }
+.skeleton-heading > span { width: 48px; height: 48px; border-radius: 13px; }
+.skeleton-heading > div { flex: 1; display: grid; gap: 10px; }
+.skeleton-heading i { height: 12px; width: 60%; }
+.skeleton-heading i:last-child { width: 40%; }
+.skeleton-card { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.skeleton-card > div { display: grid; gap: 10px; padding: 18px; border-bottom: 1px solid var(--line); }
+.skeleton-card > div:last-child { border-bottom: 0; }
+.skeleton-card i { width: 30%; height: 10px; }
+.skeleton-card i:last-child { width: 65%; height: 13px; }
+.record-skeleton i, .skeleton-heading > span { display: block; border-radius: 5px; background: linear-gradient(100deg, var(--surface-soft) 25%, var(--hover) 50%, var(--surface-soft) 75%); background-size: 200% 100%; animation: skeleton-shimmer 1.8s linear infinite; }
+@keyframes skeleton-shimmer { to { background-position: -200% 0; } }
+@media (prefers-reduced-motion: reduce) { .record-skeleton i, .skeleton-heading > span { animation: none; } }
+@media (max-width: 640px) {
+  .record-list-view .record-card { flex-wrap: wrap; gap: 12px; min-height: 120px; }
+  .record-list-view .record-card-top { flex-direction: column; gap: 7px; }
+  .record-list-view .record-card-top .tile { width: 34px; height: 36px; }
+  .record-list-view .record-card-summary { min-width: 120px; }
+  .record-filter-bar { gap: 7px; }
+  .record-filter-bar select { max-width: 160px; font-size: .76rem; }
+  .editor-footer { bottom: -20px; }
+  .record-dialog .detail-heading-actions { gap: 6px; }
+  .secret-row { gap: 8px; }
+  .embedded-browser { margin-block: 24px; }
+}

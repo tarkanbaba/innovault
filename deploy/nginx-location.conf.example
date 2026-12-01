@@ -1,0 +1,24 @@
+# Mevcut HTTPS domaininin server blogunun ICINE ekle.
+# Yeni access_log/error_log ayari eklenmez; mevcut Nginx politikasi korunur.
+location = /innovault {
+    proxy_pass http://172.16.14.185:8085;
+    proxy_set_header Host $host;
+    proxy_set_header X-Forwarded-Proto https;
+    proxy_set_header X-Forwarded-For $remote_addr;
+}
+
+location ^~ /innovault/ {
+    # Sondaki / bulunmamali: /innovault oneki korunur.
+    proxy_pass http://172.16.14.185:8085;
+    proxy_http_version 1.1;
+    proxy_set_header Host $host;
+    # Disaridan gorulen koken HTTPS. Nginx TLS'i F5'ten sonra HTTP alsa da HTTPS kalir.
+    proxy_set_header X-Forwarded-Proto https;
+    # Mevcut real_ip yapilandirman varsa remote_addr zaten dogrulanmis istemci IP'sidir.
+    proxy_set_header X-Forwarded-For $remote_addr;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header Connection "";
+    client_max_body_size 11m;
+    proxy_connect_timeout 5s;
+    proxy_read_timeout 60s;
+}

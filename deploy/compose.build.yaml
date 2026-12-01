@@ -1,0 +1,16 @@
+# Optional developer build file. Not needed on the offline server in /root/vault.
+# From the repository root:
+# docker compose --env-file deploy/.env.example -f deploy/compose.yaml -f deploy/compose.build.yaml build app web
+services:
+  app:
+    build:
+      context: ../server
+      args:
+        NODE_IMAGE: ${NODE_IMAGE:-node:24-bookworm-slim}
+  web:
+    build:
+      context: ../client
+      args:
+        NODE_IMAGE: ${NODE_IMAGE:-node:24-bookworm-slim}
+        APP_BASE_PATH: ${APP_BASE_PATH:-/innovault}
+        API_ORIGIN: http://app:4100

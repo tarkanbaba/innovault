@@ -1,0 +1,45 @@
+{
+  "name": "kurum-kasa-server",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "generate": "prisma generate",
+    "migrate": "prisma migrate deploy",
+    "build": "npm run generate && tsc",
+    "start": "node --env-file-if-exists=.env dist/index.js",
+    "dev": "npm run generate && tsx --env-file-if-exists=.env src/index.ts",
+    "preview": "npm run generate && tsx src/preview.ts",
+    "ldap:test:local": "node --use-system-ca --import tsx src/local-ldap.ts",
+    "test": "npm run generate && tsx --test test/*.test.ts",
+    "vault:provision": "tsx --env-file-if-exists=.env src/provision-vault.ts",
+    "key:backup": "node --env-file-if-exists=.env dist/key-backup-cli.js backup",
+    "key:verify": "node --env-file-if-exists=.env dist/key-backup-cli.js verify",
+    "key:restore": "node --env-file-if-exists=.env dist/key-backup-cli.js restore"
+  },
+  "dependencies": {
+    "@prisma/adapter-pg": "7.10.1",
+    "@prisma/client": "7.10.1",
+    "exceljs": "4.4.0",
+    "express": "5.3.0",
+    "ldapts": "9.3.1",
+    "pg": "8.23.1",
+    "prisma": "7.10.1",
+    "zod": "4.6.7"
+  },
+  "overrides": {
+    "@prisma/config": {
+      "effect": "3.22.1"
+    },
+    "exceljs": {
+      "uuid": "11.1.1"
+    }
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.5.17",
+    "@electric-sql/pglite-socket": "0.2.20",
+    "@types/express": "5.0.6",
+    "@types/node": "24.19.2",
+    "tsx": "4.23.15",
+    "typescript": "5.9.3"
+  }
+}
